@@ -75,31 +75,64 @@ const Register = () => {
               onSubmit={handleSubmit(registerFormSubmit)}
               className="space-y-2.5"
             >
-              <div className="space-y-1">
-                <label className="text-sm font-medium text-[#55464c]">
-                  Full name
-                </label>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-sm font-medium text-[#55464c]">
+                    First name
+                  </label>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[#eee5e5] bg-[#faf7f6] px-4 transition focus-within:border-[#b77c8e]">
-                  <User size={18} className="text-[#a88b94]" />
+                  <div className="flex items-center gap-2 rounded-xl border border-[#eee5e5] bg-[#faf7f6] px-3 transition focus-within:border-[#b77c8e]">
+                    <User size={16} className="shrink-0 text-[#a88b94]" />
 
-                  <input
-                    {...register("name", {
-                      required: "full name is required",
-                      minLength: {
-                        value: 3,
-                        message: "name must contain at least 3 characters",
-                      },
-                    })}
-                    type="text"
-                    placeholder="Your name"
-                    className="w-full bg-transparent py-2 text-sm text-[#393038] outline-none placeholder:text-[#b5a9ad]"
-                  />
+                    <input
+                      {...register("firstName", {
+                        required: "first name is required",
+                        minLength: {
+                          value: 2,
+                          message: "at least 2 characters required",
+                        },
+                      })}
+                      type="text"
+                      placeholder="First name"
+                      className="w-full min-w-0 bg-transparent py-2.5 text-sm text-[#393038] outline-none placeholder:text-[#b5a9ad]"
+                    />
+                  </div>
+
+                  {errors.firstName && (
+                    <p className="text-xs text-red-500">
+                      {errors.firstName.message}
+                    </p>
+                  )}
                 </div>
 
-                {errors.name && (
-                  <p className="text-xs text-red-500">{errors.name.message}</p>
-                )}
+                <div className="space-y-1">
+                  <label className="text-sm font-medium text-[#55464c]">
+                    Last name
+                  </label>
+
+                  <div className="flex items-center gap-2 rounded-xl border border-[#eee5e5] bg-[#faf7f6] px-3 transition focus-within:border-[#b77c8e]">
+                    <User size={16} className="shrink-0 text-[#a88b94]" />
+
+                    <input
+                      {...register("lastName", {
+                        required: "last name is required",
+                        minLength: {
+                          value: 2,
+                          message: "at least 2 characters required",
+                        },
+                      })}
+                      type="text"
+                      placeholder="Last name"
+                      className="w-full min-w-0 bg-transparent py-2.5 text-sm text-[#393038] outline-none placeholder:text-[#b5a9ad]"
+                    />
+                  </div>
+
+                  {errors.lastName && (
+                    <p className="text-xs text-red-500">
+                      {errors.lastName.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-1">

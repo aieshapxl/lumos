@@ -48,7 +48,7 @@ const Home = () => {
           </div>
 
           <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
-            Welcome back, {loggedInUser?.name || "wizard"}.
+            Welcome back, {loggedInUser?.firstName || "wizard"}.
           </h1>
 
           <p className="text-sm leading-7 text-white/80">
