@@ -210,34 +210,34 @@ const HouseQuiz = () => {
   return (
     <div className="mx-auto grid min-h-[75vh] max-w-6xl items-center gap-10 py-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       <div className="space-y-6 text-center lg:text-left">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--soft)] text-[var(--softText)] lg:mx-0">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-(--soft) text-(--softText) lg:mx-0">
           <Crown size={30} strokeWidth={1.5} />
         </div>
 
-        <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[var(--primary)] lg:justify-start">
+        <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-(--primary) lg:justify-start">
           <Sparkles size={14} />
           the house ceremony
         </p>
 
-        <h1 className="text-3xl font-semibold leading-tight text-[var(--text)] sm:text-4xl lg:text-5xl">
+        <h1 className="text-3xl font-semibold leading-tight text-(--text) sm:text-4xl lg:text-5xl">
           discover your house
-          <span className="text-[var(--accent)]">.</span>
+          <span className="text-(--accent)">.</span>
         </h1>
 
-        <p className="mx-auto max-w-md text-sm leading-7 text-[var(--muted)] lg:mx-0">
+        <p className="mx-auto max-w-md text-sm leading-7 text-(--muted) lg:mx-0">
           every choice reveals a little more about you. answer honestly, trust
           your instincts, and let the sorting hat decide where you belong.
         </p>
 
-        <div className="flex items-center justify-center gap-3 pt-2 text-xs text-[var(--muted)] lg:justify-start">
-          <span className="h-px w-8 bg-[var(--accent)]" />
+        <div className="flex items-center justify-center gap-3 pt-2 text-xs text-(--muted) lg:justify-start">
+          <span className="h-px w-8 bg-(--accent)" />
           four houses. countless possibilities. one place to belong.
         </div>
       </div>
 
       <div className="mx-auto w-full max-w-lg">
         {showResult ? (
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-7 text-center shadow-sm sm:p-9">
+          <div className="rounded-2xl border border-(--border) bg-(--card) p-7 text-center shadow-sm sm:p-9">
             <div
               className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl"
               style={{
@@ -248,7 +248,7 @@ const HouseQuiz = () => {
               <Crown size={34} strokeWidth={1.5} />
             </div>
 
-            <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
+            <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-(--primary)">
               <Sparkles size={14} />
               the sorting hat has spoken
             </p>
@@ -260,52 +260,52 @@ const HouseQuiz = () => {
               {houseResults[result].name}
             </h2>
 
-            <p className="mt-2 text-xs text-[var(--muted)]">
+            <p className="mt-2 text-xs text-(--muted)">
               founded by {houseResults[result].founder}
             </p>
 
-            <div className="my-6 h-px bg-[var(--border)]" />
+            <div className="my-6 h-px bg-(--border)" />
 
-            <p className="text-sm leading-7 text-[var(--muted)]">
+            <p className="text-sm leading-7 text-(--muted)">
               {houseResults[result].description}
             </p>
 
-            <p className="mt-5 text-xs font-medium capitalize text-[var(--text)]">
+            <p className="mt-5 text-xs font-medium capitalize text-(--text)">
               {houseResults[result].traits}
             </p>
 
             <button
               type="button"
               onClick={handleRestart}
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[var(--secondary)]"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-(--primary) px-5 py-2.5 text-xs font-medium text-white transition hover:bg-(--secondary)"
             >
               <RotateCcw size={14} />
               take the quiz again
             </button>
           </div>
         ) : (
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm sm:p-6">
+          <div className="rounded-2xl border border-(--border) bg-(--card) p-5 shadow-sm sm:p-6">
             <div className="mb-6">
-              <div className="mb-3 flex items-center justify-between text-[11px] text-[var(--muted)]">
+              <div className="mb-3 flex items-center justify-between text-[11px] text-(--muted)">
                 <span>
                   question {currentQuestion + 1} of {questions.length}
                 </span>
                 <span>{Math.round(progress)}% completed</span>
               </div>
 
-              <div className="h-1.5 overflow-hidden rounded-full bg-[var(--soft)]">
+              <div className="h-1.5 overflow-hidden rounded-full bg-(--soft)">
                 <div
-                  className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
+                  className="h-full rounded-full bg-(--primary) transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
             </div>
 
-            <h2 className="text-lg font-semibold text-[var(--text)] sm:text-xl">
+            <h2 className="text-lg font-semibold text-(--text) sm:text-xl">
               {question.title}
             </h2>
 
-            <p className="mt-2 text-xs text-[var(--muted)]">
+            <p className="mt-2 text-xs text-(--muted)">
               choose the answer that feels most like you.
             </p>
 
@@ -317,15 +317,15 @@ const HouseQuiz = () => {
                   onClick={() => handleAnswer(index)}
                   className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left text-xs transition sm:text-sm ${
                     selectedAnswer === index
-                      ? "border-[var(--primary)] bg-[var(--soft)] text-[var(--softText)]"
-                      : "border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--primary)] hover:bg-[var(--background)]"
+                      ? "border-(--primary) bg-(--soft) text-(--softText)"
+                      : "border-(--border) bg-(--card) text-(--text) hover:border-(--primary) hover:bg-(--background)"
                   }`}
                 >
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold ${
                       selectedAnswer === index
-                        ? "bg-[var(--primary)] text-white"
-                        : "bg-[var(--soft)] text-[var(--softText)]"
+                        ? "bg(--primary) text-white"
+                        : "bg(--soft) text(--softText)"
                     }`}
                   >
                     {String.fromCharCode(65 + index)}
@@ -336,12 +336,12 @@ const HouseQuiz = () => {
               ))}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-(--border) pt-4">
               <button
                 type="button"
                 onClick={handlePrevious}
                 disabled={currentQuestion === 0}
-                className="flex items-center gap-1.5 text-xs text-[var(--muted)] transition hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-30"
+                className="flex items-center gap-1.5 text-xs text-(--muted) transition hover:text-(--text) disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <ArrowLeft size={15} />
                 previous
@@ -351,7 +351,7 @@ const HouseQuiz = () => {
                 type="button"
                 onClick={handleNext}
                 disabled={selectedAnswer === null}
-                className="flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-white transition hover:bg-[var(--secondary)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-lg bg-(--primary) px-4 py-2 text-xs font-medium text-white transition hover:bg-(--secondary) disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {currentQuestion === questions.length - 1
                   ? "reveal my house"

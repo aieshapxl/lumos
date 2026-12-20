@@ -29,6 +29,5 @@ createRoot(document.getElementById("root")).render(
         />
       </TaskProvider>
     </AuthProvider>
-    ,
   </ThemeProvider>,
 );

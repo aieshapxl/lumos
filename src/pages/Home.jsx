@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   WandSparkles,
   Clock,
+  Crown,
 } from "lucide-react";
 import { Auth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
@@ -28,10 +29,10 @@ const Home = () => {
       path: "/main/pomodoro",
     },
     {
-      title: "Book tracker",
-      description: "Keep track of the stories you're exploring.",
-      icon: BookOpen,
-      path: "/main/books",
+      title: "Sorting Hat",
+      description: "Discover which Hogwarts house truly calls to you.",
+      icon: Crown,
+      path: "/main/sorting-hat",
     },
   ];
 
