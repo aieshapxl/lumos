@@ -121,33 +121,37 @@ const Weather = () => {
   return (
     <div className="mx-auto max-w-5xl space-y-8 py-6">
       <div>
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b87]">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
           <Sparkles size={14} />a little forecast
         </p>
-        <h1 className="mt-2 text-3xl font-semibold text-[#393038]">weather.</h1>
-        <p className="mt-2 text-sm text-[#a0969a]">
+
+        <h1 className="mt-2 text-3xl font-semibold text-[var(--text)]">
+          weather<span className="text-[var(--accent)]">.</span>
+        </h1>
+
+        <p className="mt-2 text-sm text-[var(--muted)]">
           a glimpse of what's happening outside.
         </p>
       </div>
 
       <form
         onSubmit={handleSearch}
-        className="flex items-center gap-3 rounded-xl border border-[#eee5e5] bg-[#fffdfb] px-4 py-3"
+        className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3"
       >
-        <MapPin size={18} className="text-[#b77c8e]" />
+        <MapPin size={18} className="text-[var(--primary)]" />
 
         <input
           type="text"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           placeholder="search for a city..."
-          className="flex-1 bg-transparent text-sm text-[#55464c] outline-none placeholder:text-[#b5a9ad]"
+          className="flex-1 bg-transparent text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-[#82485a] p-2.5 text-white transition hover:bg-[#704653] disabled:opacity-50"
+          className="rounded-lg bg-[var(--primary)] p-2.5 text-white transition hover:bg-[var(--secondary)] disabled:opacity-50"
         >
           <Search size={17} />
         </button>
@@ -156,7 +160,7 @@ const Weather = () => {
       {error && <p className="text-sm text-red-500">{error}</p>}
 
       {loading && (
-        <p className="text-center text-sm text-[#a0969a]">
+        <p className="text-center text-sm text-[var(--muted)]">
           fetching weather information...
         </p>
       )}
@@ -164,10 +168,10 @@ const Weather = () => {
       {weather && !loading && (
         <>
           <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-2xl bg-[#704653] p-7 text-white shadow-sm">
+            <div className="rounded-2xl bg-[var(--secondary)] p-7 text-white shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="flex items-center gap-2 text-sm text-[#f0dfe2]">
+                  <p className="flex items-center gap-2 text-sm text-white/75">
                     <MapPin size={15} />
                     {location?.name}, {location?.country}
                   </p>
@@ -180,7 +184,7 @@ const Weather = () => {
                     {getWeatherCondition(weather.current.weather_code)}
                   </p>
 
-                  <p className="mt-1 text-sm text-[#f0dfe2]">
+                  <p className="mt-1 text-sm text-white/75">
                     feels like {weather.current.apparent_temperature}°C
                   </p>
                 </div>
@@ -188,11 +192,11 @@ const Weather = () => {
                 <CloudSun
                   size={100}
                   strokeWidth={1.1}
-                  className="text-[#e8d5bd]"
+                  className="text-[var(--accent)]"
                 />
               </div>
 
-              <div className="mt-10 flex items-center gap-6 border-t border-white/15 pt-5 text-sm text-[#f0dfe2]">
+              <div className="mt-10 flex items-center gap-6 border-t border-white/15 pt-5 text-sm text-white/75">
                 <span>↑ {weather.daily.temperature_2m_max[0]}°C</span>
                 <span>↓ {weather.daily.temperature_2m_min[0]}°C</span>
                 <span>humidity {weather.current.relative_humidity_2m}%</span>
@@ -206,15 +210,15 @@ const Weather = () => {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-[#eee5e5] bg-[#fffdfb] p-5"
+                    className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
                   >
-                    <div className="mb-5 inline-flex rounded-xl bg-[#f3e9eb] p-2.5 text-[#82485a]">
+                    <div className="mb-5 inline-flex rounded-xl bg-[var(--soft)] p-2.5 text-[var(--softText)]">
                       <Icon size={19} />
                     </div>
 
-                    <p className="text-xs text-[#a0969a]">{item.label}</p>
+                    <p className="text-xs text-[var(--muted)]">{item.label}</p>
 
-                    <p className="mt-1 text-xl font-semibold text-[#55464c]">
+                    <p className="mt-1 text-xl font-semibold text-[var(--text)]">
                       {item.value}
                     </p>
                   </div>
@@ -223,8 +227,8 @@ const Weather = () => {
             </div>
           </div>
 
-          <section className="rounded-2xl border border-[#eee5e5] bg-[#fffdfb] p-6">
-            <h2 className="text-lg font-semibold text-[#55464c]">
+          <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+            <h2 className="text-lg font-semibold text-[var(--text)]">
               hourly forecast
             </h2>
 
@@ -232,18 +236,18 @@ const Weather = () => {
               {weather.hourly.time.slice(0, 6).map((time, index) => (
                 <div
                   key={time}
-                  className="flex flex-col items-center gap-3 rounded-xl bg-[#faf7f6] p-3"
+                  className="flex flex-col items-center gap-3 rounded-xl bg-[var(--background)] p-3"
                 >
-                  <p className="text-xs text-[#a0969a]">
+                  <p className="text-xs text-[var(--muted)]">
                     {new Date(time).toLocaleTimeString("en-IN", {
                       hour: "numeric",
                       timeZone: weather.timezone,
                     })}
                   </p>
 
-                  <CloudSun size={24} className="text-[#b28b67]" />
+                  <CloudSun size={24} className="text-[var(--accent)]" />
 
-                  <p className="text-sm font-semibold text-[#55464c]">
+                  <p className="text-sm font-semibold text-[var(--text)]">
                     {weather.hourly.temperature_2m[index]}°C
                   </p>
                 </div>

@@ -1,0 +1,53 @@
+export const themes = {
+  gryffindor: {
+    primary: "#8f2635",
+    secondary: "#6f1d2b",
+    background: "#faf2ed",
+    card: "#fffaf6",
+    accent: "#c49a54",
+    text: "#3f3030",
+    muted: "#9b8580",
+    border: "#eee1dc",
+    soft: "#f3e5e3",
+    softText: "#8f2635",
+  },
+
+  slytherin: {
+    primary: "#315b4c",
+    secondary: "#244638",
+    background: "#eff4f0",
+    card: "#fbfdfb",
+    accent: "#a6b9a8",
+    text: "#2d3932",
+    muted: "#83958a",
+    border: "#dfe9e1",
+    soft: "#e5eee7",
+    softText: "#315b4c",
+  },
+
+  ravenclaw: {
+    primary: "#354d78",
+    secondary: "#263a60",
+    background: "#f0f3f9",
+    card: "#fafbff",
+    accent: "#b69a6b",
+    text: "#30394b",
+    muted: "#8792a8",
+    border: "#dfe5ef",
+    soft: "#e6ebf5",
+    softText: "#354d78",
+  },
+
+  hufflepuff: {
+    primary: "#b18a36",
+    secondary: "#8c6b27",
+    background: "#faf6e9",
+    card: "#fffdf5",
+    accent: "#6f6040",
+    text: "#443d2e",
+    muted: "#a1967c",
+    border: "#eee6d2",
+    soft: "#f3ecd9",
+    softText: "#8c6b27",
+  },
+};

@@ -1,12 +1,32 @@
-# React + Vite
+# lumos. ✦
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+your little corner of magic.
 
-Currently, two official plugins are available:
+lumos is a harry potter-inspired productivity dashboard designed to make everyday organisation a little more magical. manage your tasks, stay focused, track your reading and discover your hogwarts house — all in one place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**✦ live demo:** https://lumos-six-red.vercel.app/
 
-## Expanding the ESLint configuration
+## ✦ features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **task manager** — organise daily tasks and track your progress.
+- **pomodoro timer** — stay focused with structured work and break sessions.
+- **weather** — check current weather conditions.
+- **book tracker** — keep track of your reading journey.
+- **sorting ceremony** — discover your hogwarts house through a personality quiz.
+- **house themes** — personalise your dashboard with gryffindor, slytherin, ravenclaw or hufflepuff.
+- **dark mode** — switch between light and dark appearances.
+
+## ✦ tech stack
+
+- react
+- vite
+- react router
+- tailwind css
+- lucide react
+- react hook form
+- framer motion
+- open-meteo api
+
+## ✦ project status
+
+currently under development.

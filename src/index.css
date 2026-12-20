@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background: var(--background);
+}
+
+:root {
+  --background: #f8f7f4;
+  --card: #ffffff;
+  --text: #292929;
+  --muted: #777777;
+  --border: #e8e5df;
+  --soft: #f0eee9;
+  --softText: #555555;
+}
+
+:root[data-mode="dark"] {
+  --background: #17191d;
+  --card: #22252b;
+  --text: #f1f0ed;
+  --muted: #a4a5aa;
+  --border: #343840;
+  --soft: #2c3038;
+  --softText: #d0ced0;
+}

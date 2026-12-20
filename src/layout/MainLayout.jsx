@@ -4,16 +4,15 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 const MainLayout = () => {
-  console.log("main layout working")
   return (
-    <div className="min-h-screen bg-[#f7f2f1]">
+    <div className="flex min-h-screen flex-col bg-[var(--background)]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl px-6 py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8">
         <Outlet />
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

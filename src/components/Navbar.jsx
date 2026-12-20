@@ -5,9 +5,9 @@ import {
   House,
   CheckSquare,
   CloudSun,
-  BookOpen,
   LogOut,
   Settings,
+  Crown,
 } from "lucide-react";
 import { Auth } from "../context/AuthContext";
 
@@ -25,14 +25,14 @@ const Navbar = () => {
     { name: "Home", path: "/main", icon: House },
     { name: "Tasks", path: "/main/tasks", icon: CheckSquare },
     { name: "Weather", path: "/main/weather", icon: CloudSun },
-    { name: "Books", path: "/main/books", icon: BookOpen },
+    { name: "Allegiance", path: "/main/sorting-hat", icon: Crown },
   ];
 
   return (
-    <nav className="flex items-center justify-between border-b border-[#eee5e5] bg-[#fffdfb] px-8 py-4">
-      <div className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#704653]">
-        <WandSparkles size={23} className="text-[#b77c8e]" />
-        lumos<span className="text-[#c4aa70]">.</span>
+    <nav className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card)] px-8 py-4">
+      <div className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[var(--secondary)]">
+        <WandSparkles size={23} className="text-[var(--primary)]" />
+        lumos<span className="text-[var(--accent)]">.</span>
       </div>
 
       <div className="flex items-center gap-2">
@@ -47,8 +47,8 @@ const Navbar = () => {
               className={({ isActive }) =>
                 `flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
                   isActive
-                    ? "bg-[#f3e9eb] text-[#82485a]"
-                    : "text-[#8b7f84] hover:bg-[#faf4f3] hover:text-[#704653]"
+                    ? "bg-[var(--soft)] text-[var(--softText)]"
+                    : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--secondary)]"
                 }`
               }
             >
@@ -63,17 +63,17 @@ const Navbar = () => {
         <button
           onClick={() => navigate("/main/settings")}
           title="settings"
-          className="rounded-lg p-2.5 text-[#8b7f84] transition hover:bg-[#f3e9eb] hover:text-[#704653]"
+          className="rounded-lg p-2.5 text-[var(--muted)] transition hover:bg-[var(--soft)] hover:text-[var(--secondary)]"
         >
           <Settings size={19} />
         </button>
 
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 rounded-lg border border-[#e5a5a5] bg-[#fce4e4] px-4 py-2 text-sm font-medium text-[#b42332] transition hover:border-[#c94a55] hover:bg-[#f8cccc] hover:text-[#991b2b]"
+          className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 transition hover:border-red-700 hover:bg-red-700 hover:text-white"
         >
           <LogOut size={16} />
-          Logout
+          logout
         </button>
       </div>
     </nav>
